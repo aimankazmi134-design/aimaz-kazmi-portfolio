@@ -71,6 +71,28 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(type, 1800);
   }
 
+  const roadmapButtons = [...document.querySelectorAll("[data-roadmap-year]")];
+  const roadmapPanels = [...document.querySelectorAll("[data-roadmap-panel]")];
+  const roadmapLabel = document.querySelector(".roadmap-active-label");
+  const roadmapProgress = document.querySelector(".roadmap-progress");
+  roadmapButtons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      const year = button.dataset.roadmapYear;
+      roadmapButtons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      roadmapPanels.forEach(panel => {
+        const active = panel.dataset.roadmapPanel === year;
+        panel.classList.toggle("is-active", active);
+        panel.hidden = !active;
+      });
+      if (roadmapLabel) roadmapLabel.textContent = `CURRENT FOCUS · ${year}`;
+      if (roadmapProgress) roadmapProgress.textContent = `STAGE ${String(index + 1).padStart(2, "0")} / 04`;
+    });
+  });
+
   const revealTargets = document.querySelectorAll(".section-heading, .about-lead, .info-card, .skill-card, .project-card, .education-card, .roadmap-card, .survival-card, .journey-item, .topic-panel, .contact-card");
   revealTargets.forEach(element => element.classList.add("reveal"));
   if ("IntersectionObserver" in window && !reduceMotion) {
