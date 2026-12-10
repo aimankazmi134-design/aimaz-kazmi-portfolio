@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  const roles = ["Artificial Intelligence Student", "AI Enthusiast", "Technology Explorer", "Aspiring AI Professional"];
+  const roles = ["AI Engineering", "Applied AI Development", "AI Product Building", "AI Entrepreneurship"];
   const typed = document.getElementById("typed-role");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (typed && !reduceMotion) {
@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(type, 1800);
   }
 
-  const revealTargets = document.querySelectorAll(".section-heading, .about-lead, .info-card, .skill-card, .project-card, .education-card, .journey-item, .topic-panel, .contact-card");
+  const revealTargets = document.querySelectorAll(".section-heading, .about-lead, .info-card, .skill-card, .project-card, .education-card, .roadmap-card, .survival-card, .journey-item, .topic-panel, .contact-card");
   revealTargets.forEach(element => element.classList.add("reveal"));
   if ("IntersectionObserver" in window && !reduceMotion) {
     const observer = new IntersectionObserver(entries => {
